@@ -1,0 +1,388 @@
+
+.public-page {
+  min-height: 100vh;
+  background: var(--public-background, #F1F4EC);
+  color: #263D30;
+}
+
+.public-header {
+  height: 70px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border-bottom: 1px solid #E0E6DA;
+}
+
+.public-brand {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--public-primary, #426B50);
+}
+
+.public-header span {
+  color: #68776B;
+  font-size: 14px;
+}
+
+.public-hero {
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  padding: 65px 9%;
+  background-color: var(--public-primary, #426B50);
+  background-position: center;
+  background-size: cover;
+  color: white;
+}
+
+.public-hero-content {
+  max-width: 850px;
+}
+
+.public-tag {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 30px;
+  background: #ffffff25;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.public-hero h1 {
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.15;
+  margin: 22px 0 12px;
+}
+
+.public-hero h2 {
+  font-size: 21px;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.public-hero p {
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 700px;
+}
+
+.public-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.public-event-meta span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+}
+
+.public-content {
+  max-width: 1200px;
+  margin: 55px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 410px;
+  align-items: start;
+  gap: 35px;
+}
+
+.public-sections {
+  display: grid;
+  gap: 22px;
+}
+
+.public-section,
+.public-registration {
+  background: white;
+  border: 1px solid #E0E6DA;
+  border-radius: 16px;
+  padding: 27px;
+  box-shadow: 0 5px 20px #263d3009;
+}
+
+.public-section h2,
+.public-registration h2 {
+  color: var(--public-primary, #426B50);
+  margin-bottom: 15px;
+}
+
+.public-section p {
+  color: #68776B;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.public-section img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-top: 18px;
+}
+
+.public-registration {
+  position: sticky;
+  top: 20px;
+}
+
+.registration-heading > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--public-primary, #426B50);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.registration-heading h2 {
+  font-size: 27px;
+  margin: 12px 0 8px;
+}
+
+.registration-heading p {
+  color: #68776B;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.public-registration h3 {
+  font-size: 16px;
+  margin: 22px 0 15px;
+}
+
+.public-ticket-list {
+  display: grid;
+  gap: 12px;
+}
+
+.public-ticket {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #E0E6DA;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.public-ticket.selected {
+  border-color: var(--public-primary, #426B50);
+  background: #F1F4EC;
+}
+
+.public-ticket input {
+  margin-top: 4px;
+  accent-color: var(--public-primary, #426B50);
+}
+
+.public-ticket div {
+  flex: 1;
+  min-width: 0;
+}
+
+.public-ticket strong {
+  font-size: 14px;
+}
+
+.public-ticket p,
+.public-ticket small {
+  display: block;
+  color: #68776B;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.public-field {
+  margin-bottom: 18px;
+}
+
+.public-field > label {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+
+.public-field > label span {
+  color: #C65B55;
+}
+
+.public-field input:not([type="radio"]):not([type="checkbox"]),
+.public-field select,
+.public-field textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #DCE3D7;
+  border-radius: 9px;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+  background: #FAFBF8;
+  color: #263D30;
+}
+
+.public-field input:focus,
+.public-field select:focus,
+.public-field textarea:focus {
+  border-color: var(--public-primary, #426B50);
+}
+
+.public-options {
+  display: grid;
+  gap: 12px;
+}
+
+.public-options label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+}
+
+.public-options input {
+  accent-color: var(--public-primary, #426B50);
+}
+
+.form-section-heading {
+  padding-top: 15px;
+  border-top: 1px solid #E0E6DA;
+}
+
+.public-submit {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: var(--public-primary, #426B50);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.public-submit:hover {
+  filter: brightness(0.9);
+}
+
+.public-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.public-error {
+  color: #C65B55;
+  background: #FFF1EF;
+  border-radius: 8px;
+  padding: 11px;
+  font-size: 13px;
+}
+
+.public-state {
+  min-height: 100vh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 15px;
+  color: #68776B;
+}
+
+.loading-icon {
+  animation: public-spin 1s linear infinite;
+}
+
+@keyframes public-spin {
+  to { transform: rotate(360deg); }
+}
+
+.success-card {
+  max-width: 550px;
+  margin: 80px auto;
+  padding: 40px 25px;
+  text-align: center;
+  background: white;
+  border: 1px solid #E0E6DA;
+  border-radius: 18px;
+}
+
+.success-card > svg {
+  color: #32805A;
+}
+
+.success-card h1 {
+  margin: 18px 0 10px;
+}
+
+.success-card > p {
+  color: #68776B;
+  margin: 12px 0;
+}
+
+.confirmation-details {
+  margin: 25px 0;
+  padding: 20px;
+  border-radius: 12px;
+  background: #F1F4EC;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.confirmation-details p {
+  margin: 10px 0;
+}
+
+.confirmation-details h3 {
+  color: var(--public-primary, #426B50);
+}
+
+.public-footer {
+  padding: 25px;
+  text-align: center;
+  color: #68776B;
+  border-top: 1px solid #E0E6DA;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .public-content {
+    grid-template-columns: 1fr;
+  }
+
+  .public-registration {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .public-header {
+    padding: 0 20px;
+  }
+
+  .public-hero {
+    padding: 50px 22px;
+  }
+
+  .public-event-meta {
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .public-content {
+    margin: 25px auto;
+    padding: 0 14px;
+  }
+
+  .public-section,
+  .public-registration {
+    padding: 20px;
+  }
+}

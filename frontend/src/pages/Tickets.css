@@ -1,0 +1,272 @@
+
+.tickets-page {
+  min-height: 100vh;
+  padding: 35px;
+  background: var(--bg-primary, #F1F4EC);
+  color: var(--text-primary, #263D30);
+}
+
+.tickets-header {
+  margin-bottom: 30px;
+}
+
+.ticket-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #426B50;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.tickets-header h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+  color: #263D30;
+}
+
+.tickets-header p,
+.ticket-list-heading p {
+  color: #68776B;
+  font-size: 14px;
+}
+
+.tickets-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.ticket-form-card,
+.ticket-list-section {
+  background: #FFFFFF;
+  border: 1px solid #E0E6DA;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(38, 61, 48, 0.04);
+}
+
+.ticket-form-card h2,
+.ticket-list-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  color: #263D30;
+  margin-bottom: 22px;
+}
+
+.ticket-form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.ticket-form-card label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #526456;
+  margin-top: 5px;
+}
+
+.ticket-form-card input,
+.ticket-form-card textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #E0E6DA;
+  border-radius: 8px;
+  background: #F6F8F2;
+  color: #263D30;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.ticket-form-card input:focus,
+.ticket-form-card textarea:focus {
+  border-color: #426B50;
+  box-shadow: 0 0 0 3px rgba(66, 107, 80, 0.1);
+}
+
+.ticket-form-card textarea {
+  resize: vertical;
+}
+
+.ticket-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.ticket-primary-btn,
+.ticket-cancel-btn {
+  padding: 12px 17px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.ticket-primary-btn {
+  background: #426B50;
+  color: white;
+  flex: 1;
+}
+
+.ticket-primary-btn:hover {
+  background: #34583F;
+}
+
+.ticket-cancel-btn {
+  background: #E7EBDD;
+  color: #263D30;
+}
+
+.ticket-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  color: #426B50;
+}
+
+.ticket-list-heading h2 {
+  margin-bottom: 5px;
+}
+
+.ticket-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ticket-card {
+  border: 1px solid #E0E6DA;
+  background: #F6F8F2;
+  border-radius: 12px;
+  padding: 19px;
+}
+
+.ticket-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ticket-card h3 {
+  font-size: 17px;
+  color: #263D30;
+  margin-bottom: 7px;
+}
+
+.ticket-card-top p {
+  color: #68776B;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ticket-price {
+  background: #E1EAD5;
+  color: #34583F;
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ticket-quantity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid #E0E6DA;
+  border-bottom: 1px solid #E0E6DA;
+  padding: 13px 0;
+  margin: 17px 0;
+}
+
+.ticket-quantity span {
+  color: #68776B;
+  font-size: 12px;
+}
+
+.ticket-card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.ticket-card-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border: 1px solid #C5D4AE;
+  border-radius: 7px;
+  background: white;
+  color: #426B50;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.ticket-card-actions button:hover {
+  background: #E1EAD5;
+}
+
+.ticket-card-actions .ticket-delete-btn {
+  color: #C65B55;
+  border-color: #EACBC8;
+}
+
+.ticket-card-actions .ticket-delete-btn:hover {
+  background: #FFF0EF;
+}
+
+.ticket-empty {
+  text-align: center;
+  padding: 55px 15px;
+  color: #929D91;
+}
+
+.ticket-empty h3 {
+  color: #263D30;
+  margin: 15px 0 8px;
+}
+
+.ticket-empty p {
+  font-size: 14px;
+}
+
+@media (max-width: 1000px) {
+  .tickets-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .tickets-page {
+    padding: 20px 14px;
+  }
+
+  .tickets-header h1 {
+    font-size: 25px;
+  }
+
+  .ticket-form-card,
+  .ticket-list-section {
+    padding: 18px;
+  }
+
+  .ticket-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket-card-top {
+    flex-direction: column;
+  }
+}

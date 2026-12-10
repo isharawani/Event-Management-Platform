@@ -1,0 +1,212 @@
+
+.create-event-page {
+  min-height: 100vh;
+  display: flex;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.create-event-sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border);
+  padding: 28px 20px;
+}
+
+.create-event-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 40px;
+}
+
+.create-event-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.create-event-nav button {
+  padding: 13px 16px;
+  border: none;
+  border-radius: 10px;
+  text-align: left;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.create-event-nav button.active,
+.create-event-nav button:hover {
+  background: var(--accent-light);
+  color: var(--forest-dark);
+}
+
+.create-event-main {
+  flex: 1;
+  padding: 36px;
+  max-width: 1100px;
+}
+
+.create-event-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  margin-bottom: 25px;
+}
+
+.create-event-heading {
+  margin-bottom: 28px;
+}
+
+.create-event-heading h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.create-event-heading p {
+  color: var(--text-secondary);
+}
+
+.create-event-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.create-event-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.create-event-section h2 {
+  font-size: 19px;
+  margin-bottom: 4px;
+}
+
+.create-event-section label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.create-event-section input,
+.create-event-section textarea,
+.create-event-section select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 400;
+  outline: none;
+}
+
+.create-event-section input:focus,
+.create-event-section textarea:focus,
+.create-event-section select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.create-event-section textarea {
+  resize: vertical;
+}
+
+.create-event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.create-event-error {
+  color: var(--danger);
+  background: #FCEDEC;
+  padding: 12px 15px;
+  border-radius: 8px;
+}
+
+.create-event-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-bottom: 30px;
+}
+
+.create-event-actions button {
+  padding: 13px 24px;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.create-event-cancel {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.create-event-submit {
+  border: none;
+  background: var(--primary);
+  color: white;
+}
+
+.create-event-submit:hover {
+  background: var(--primary-hover);
+}
+
+.create-event-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .create-event-page {
+    flex-direction: column;
+  }
+
+  .create-event-sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 18px;
+  }
+
+  .create-event-brand {
+    margin-bottom: 18px;
+  }
+
+  .create-event-nav {
+    flex-direction: row;
+  }
+
+  .create-event-main {
+    padding: 22px 16px;
+  }
+
+  .create-event-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .create-event-section {
+    padding: 20px;
+  }
+}

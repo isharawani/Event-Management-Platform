@@ -1,0 +1,56 @@
+
+.participants-page {
+  min-height: 100vh;
+  padding: 30px;
+  background: #F1F4EC;
+  color: #263D30;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.participants-page h1 {
+  margin: 25px 0;
+  font-size: 28px;
+}
+
+.participants-page button {
+  padding: 10px 18px;
+  background: #426B50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.participants-page button:hover {
+  background: #34583F;
+}
+
+.participants-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.participants-table th,
+.participants-table td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #E0E6DA;
+}
+
+.participants-table th {
+  background: #E7EBDD;
+  color: #263D30;
+}
+
+.participants-table tr:hover {
+  background: #F6F8F2;
+}
+
+.error-message {
+  color: #C65B55;
+  margin-top: 20px;
+}
