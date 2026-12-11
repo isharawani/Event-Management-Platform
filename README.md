@@ -25,7 +25,7 @@ The Event Management & Registration Platform helps organizations create and mana
 - JWT Authentication
 - bcryptjs
 - Multer
-- Nodemailer (integration subject to configuration)
+- Nodemailer for registration confirmation emails
 
 ## Features
 
@@ -39,6 +39,8 @@ The Event Management & Registration Platform helps organizations create and mana
 - Ticket category and quantity management
 - Public event pages
 - Participant registration and confirmation
+- Automated registration confirmation emails using Nodemailer
+- Unique registration ID generation
 - Participant management
 - Participant CSV export
 - Search and filter participants
@@ -86,13 +88,24 @@ npm install
 
 Create a `.env` file inside the backend folder using `.env.example` as a reference.
 
-Configure:
+Configure the following environment variables:
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret_key
+
+EMAIL_USER=your_gmail_address
+EMAIL_PASS=your_gmail_app_password
 ```
+
+**Email Configuration**
+
+- Use a Gmail account with 2-Step Verification enabled.
+- Generate a Gmail App Password.
+- Use the Gmail address as `EMAIL_USER`.
+- Use the generated App Password as `EMAIL_PASS`.
+- Never share your App Password or commit your `.env` file to GitHub.
 
 Start the backend:
 
@@ -148,18 +161,35 @@ Each organization's event and participant data is scoped to its authenticated or
 - Organization-level data isolation
 - Environment variables for sensitive configuration
 - Input validation for registration data
+- Sensitive email credentials stored in environment variables
+
+## Testing
+
+The following functionalities have been tested:
+
+- Organization registration and login
+- Event creation and management
+- Landing page creation, editing, and publishing
+- Dynamic registration form creation and validation
+- Ticket creation and quantity management
+- Public event registration
+- Unique participant registration IDs
+- Participant management, search, and filtering
+- Participant CSV export
+- Organization-level data isolation
+- Registration confirmation email delivery using Nodemailer
 
 ## Assumptions and Notes
 
 - Ticket categories currently support free ticket registration.
 - Public registration is available only for published events with a published landing page.
-- Email confirmation requires valid email service configuration; the registration confirmation page is available in the application.
+- Registration confirmation emails are sent to the participant's registered email address when valid Gmail SMTP credentials are configured.
+- If email delivery fails, the participant registration remains successful.
 - MongoDB Atlas is used for persistent data storage.
 
 ## Future Improvements
 
 - QR-code-based tickets
-- Email confirmation integration
 - More landing page templates
 - Drag-and-drop section ordering
 - Advanced analytics and charts

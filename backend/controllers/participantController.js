@@ -6,6 +6,7 @@ import LandingPage from "../models/LandingPage.js";
 import RegistrationForm from "../models/RegistrationForm.js";
 import Ticket from "../models/Ticket.js";
 import Participant from "../models/Participant.js";
+import nodemailer from "nodemailer";
 
 // @desc Get public event details
 // @route GET /api/public/events/:slug
@@ -275,18 +276,96 @@ export const registerParticipant = async (req, res) => {
       responses: submittedResponses
     });
 
-    res.status(201).json({
-      success: true,
-      message: "Registration completed successfully.",
-      participant: {
-        registrationId: participant.registrationId,
-        fullName: participant.fullName,
-        email: participant.email,
-        phone: participant.phone,
-        ticket: ticket.ticketName,
-        registeredAt: participant.registeredAt
-      }
-    });
+// Send registration confirmation email
+let emailSent = false;
+
+try {
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: process.env.EMAIL_USER,
+      pass: process.env.EMAIL_PASS?.replace(/\s/g, "")
+    }
+  });
+
+  await transporter.sendMail({
+    from: `"Event Management Platform" <${process.env.EMAIL_USER}>`,
+    to: participant.email,
+    subject: `Registration Confirmation - ${event.eventName}`,
+
+    text: `
+Hello ${participant.fullName},
+
+Your registration has been completed successfully!
+
+Event: ${event.eventName}
+Ticket: ${ticket.ticketName}
+Registration ID: ${participant.registrationId}
+
+Please keep your Registration ID for future reference.
+
+Thank you for registering!
+Event Management Platform
+    `,
+
+    html: `
+      <div style="font-family: Arial, sans-serif; padding: 20px;">
+        <h2 style="color: #426B50;">
+          Registration Confirmed!
+        </h2>
+
+        <p>Hello ${participant.fullName},</p>
+
+        <p>
+          Your registration for
+          <strong>${event.eventName}</strong>
+          has been completed successfully.
+        </p>
+
+        <div style="
+          background: #F1F4EC;
+          padding: 15px;
+          border-radius: 10px;
+        ">
+          <p><strong>Event:</strong> ${event.eventName}</p>
+          <p><strong>Ticket:</strong> ${ticket.ticketName}</p>
+          <p><strong>Registration ID:</strong> ${participant.registrationId}</p>
+        </div>
+
+        <p>Please keep your Registration ID for future reference.</p>
+
+        <p>Thank you for registering!</p>
+        <p><strong>Event Management Platform</strong></p>
+      </div>
+    `
+  });
+
+  emailSent = true;
+  console.log("Confirmation email sent to:", participant.email);
+
+} catch (emailError) {
+  console.error("Confirmation email failed:", emailError.message);
+}
+
+res.status(201).json({
+  success: true,
+  message: emailSent
+    ? "Registration completed successfully. Confirmation email sent."
+    : "Registration completed successfully, but confirmation email could not be sent.",
+
+  emailSent,
+
+  participant: {
+    registrationId: participant.registrationId,
+    fullName: participant.fullName,
+    email: participant.email,
+    phone: participant.phone,
+    ticket: ticket.ticketName,
+    registeredAt: participant.registeredAt
+  }
+});
+
+
 
   } catch (error) {
     // Restore the seat if participant creation fails
